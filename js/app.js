@@ -226,12 +226,12 @@ function renderSpeciesDetail() {
   const biggest = cs.reduce((m, c) => (Number(c.length) > Number(m?.length || 0) ? c : m), null);
 
   const il = ILLUSTRATIONS[s.id];
-  const [author, work] = il ? il.credit.replace(" · Public domain", "").split(/:\s(.+)/) : [];
+  const [author, work] = il ? (il.credit.includes(": ") ? il.credit.replace(" · Public domain", "").split(/:\s(.+)/) : ["Illustration", il.credit]) : [];
   $("#speciesDetail").innerHTML = `
     <div class="detail-media">
       <div class="detail-bar">
         <button class="icon-btn float" data-close aria-label="Tilbage">${ICONS.back}</button>
-        ${il ? `<a class="icon-btn float" href="${esc(il.source)}" target="_blank" rel="noopener" aria-label="Se kilden til tegningen">${ICONS.share}</a>` : ""}
+        ${il?.source ? `<a class="icon-btn float" href="${esc(il.source)}" target="_blank" rel="noopener" aria-label="Se kilden til tegningen">${ICONS.share}</a>` : ""}
       </div>
       <div class="detail-art">${fishArt(s, "big")}</div>
       ${allPhotos.length ? `<div class="detail-photos">${allPhotos.map((p) => photoURL(p) ? `<img src="${photoURL(p)}" data-photo="${p}" alt="Eget billede">` : "").join("")}</div>` : `<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>`}
@@ -360,7 +360,7 @@ function renderStats() {
 
 function renderCredits() {
   $("#credits").innerHTML = SPECIES.filter((s) => ILLUSTRATIONS[s.id]).map((s) =>
-    `<li><b>${esc(s.name)}</b>: <a href="${esc(ILLUSTRATIONS[s.id].source)}" target="_blank" rel="noopener">${esc(ILLUSTRATIONS[s.id].credit)}</a></li>`).join("");
+    `<li><b>${esc(s.name)}</b>: ${ILLUSTRATIONS[s.id].source ? `<a href="${esc(ILLUSTRATIONS[s.id].source)}" target="_blank" rel="noopener">${esc(ILLUSTRATIONS[s.id].credit)}</a>` : esc(ILLUSTRATIONS[s.id].credit)}</li>`).join("");
 }
 
 function renderAll() {
