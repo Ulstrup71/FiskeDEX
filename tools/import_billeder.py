@@ -71,7 +71,7 @@ def main():
     print(f"Importeret: {len(done)} billeder")
     if unknown:
         print("Ukendte filnavne (ikke importeret):", ", ".join(unknown))
-    print(f"Arter uden nyt billede ({len(missing)}):", ", ".join(missing) or "ingen")
+    print(f"Ikke med i denne import ({len(missing)} – de beholder deres nuværende billede):", ", ".join(missing) or "ingen")
 
 
 if __name__ == "__main__":
