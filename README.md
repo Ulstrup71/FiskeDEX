@@ -22,15 +22,19 @@ Fiskeleksikon og fangstdagbog for fisk i danske **fjorde, søer og åer**.
 - **Backup**: eksportér/importér alt (inkl. billeder) som én fil – også til at dele med fiskemakkeren
 - Virker **offline** og kan installeres på telefonens hjemmeskærm (PWA)
 
-## Tegninger
-70 af de 73 arter har en klassisk, håndkoloreret tegning, primært fra Marcus Elieser Blochs
-*Ichthyologie* (1785–97) og suppleret med Couch, Denton, Donovan, Meyer og Cuvier & Valenciennes.
-Alle er **public domain** og hentet fra Wikimedia Commons. Kilden til hver tegning står i appen
-(under arten og under *Mere → Billedkilder*) og i `js/illustrations.js`.
+## Illustrationer
+Alle 73 arter har en illustration, lavet til FiskeDEX med billedmodellen Nano Banana
+ud fra prompts med hver arts kendetegn (`docs/billedliste.md`). Billederne ligger som
+`img/fish/<id>.webp` (1200 × 800 px).
 
-Billederne er beskåret og renset for tekst, og papirfarven er ensrettet med `tools/cutout.py`.
-Udsnittene står i `tools/mapping.py`. Regnløje, havkarusse og sortmundet kutling mangler stadig en
-fri tegning og vises med en silhuet.
+Nye eller forbedrede billeder importeres med:
+
+```bash
+python3 tools/import_billeder.py <mappe-med-billeder>
+```
+
+Filnavne genkendes på artens id (`gedde.webp`), danske navn (`Bækørred.png`) eller nummer
+(`01.png`). Værktøjet skalerer billederne og opdaterer `js/illustrations.js`.
 
 ## Regler (fredningstider og mindstemål)
 Reglerne ligger i `js/regler.js` og bygger på Miljøstyrelsens oversigt

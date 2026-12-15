@@ -1,354 +1,369 @@
-// Tegninger af arterne. Alle er public domain og hentet fra Wikimedia Commons.
-// Billederne er beskåret, og papirfarven er ensrettet (se README).
+// Illustrationer af arterne (img/fish/<id>.webp).
+// Genereret med Nano Banana til FiskeDEX og importeret med tools/import_billeder.py.
 export const ILLUSTRATIONS = {
  "aal": {
   "file": "aal.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 73 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_73)_(7064431283).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "aalekvabbe": {
   "file": "aalekvabbe.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 72 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_72)_(6918352912).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "aborre": {
   "file": "aborre.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 52 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_52)_(6918341168).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "baeklampret": {
   "file": "baeklampret.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 78 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_78)_(6918356588).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "baekorred": {
   "file": "baekorred.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 23 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_23)_(6918324590).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "baekrodding": {
   "file": "baekrodding.webp",
-  "credit": "Sherman F. Denton (1896) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Denton_Brook_Trout_1896.png"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "bitterling": {
   "file": "bitterling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 8 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_8)_(7064394907).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "brasen": {
   "file": "brasen.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 13 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_13)_(6918319892).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "brisling": {
   "file": "brisling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 29 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_29)_(7064406615).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "dobel": {
   "file": "dobel.webp",
-  "credit": "Johann Daniel Meyer: Zeit-Vertreib (1748–56) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Meyer_Zeit-Vertreib_2_Tafel_093.jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "dyndsmerling": {
   "file": "dyndsmerling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 31 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_31)_(7064407839).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "elritse": {
   "file": "elritse.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 8 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_8)_(7064394907).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "faesing": {
   "file": "faesing.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 61 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_61)_(6918345830).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "ferskvandsulk": {
   "file": "ferskvandsulk.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 39 – afbildet: europæisk ferskvandsulk (C. gobio) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_39)_(6918333832).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "flire": {
   "file": "flire.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 10 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_10)_(7064396151).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "flodlampret": {
   "file": "flodlampret.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 78 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_78)_(6918356588).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "gedde": {
   "file": "gedde.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 32 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_32)_(6918330182).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "graeskarpe": {
   "file": "graeskarpe.webp",
-  "credit": "Foto: U.S. Fish and Wildlife Service · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Grass_Carp_(Ctenopharyngodon_idella)_(52209715989).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "grundling": {
   "file": "grundling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 8 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_8)_(7064394907).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "havbars": {
   "file": "havbars.webp",
-  "credit": "Cuvier & Valenciennes: Histoire naturelle des poissons (1828–49) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Histoire_naturelle_des_poissons_(Pl._11)_(7949899762).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "havlampret": {
   "file": "havlampret.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 77 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_77)_(6918355906).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "havorred": {
   "file": "havorred.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 102 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_102)_(7064448185).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "helt": {
   "file": "helt.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 27 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_27)_(6918327290).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "hestemakrel": {
   "file": "hestemakrel.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 56 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_56)_(6918343214).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "hork": {
   "file": "hork.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 53 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_53)_(7064419569).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "hornfisk": {
   "file": "hornfisk.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 33 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_33)_(6918330718).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "hvilling": {
   "file": "hvilling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 65 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_65)_(6918349234).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "ising": {
   "file": "ising.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 46 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_46)_(7064415211).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "karpe": {
   "file": "karpe.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 16 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_16)_(7064399759).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "karusse": {
   "file": "karusse.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 11 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_11)_(6918318530).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "knude": {
   "file": "knude.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 70 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_70)_(6918351630).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "knurhane": {
   "file": "knurhane.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 58 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_58)_(7064422367).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "laks": {
   "file": "laks.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 98 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_98)_(6918368208).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "loje": {
   "file": "loje.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 8 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_8)_(7064394907).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "lubbe": {
   "file": "lubbe.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 68 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_68)_(6918350610).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "makrel": {
   "file": "makrel.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 54 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_54)_(7064420167).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "malle": {
   "file": "malle.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 34 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_34)_(6918331150).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "multe": {
   "file": "multe.webp",
-  "credit": "Jonathan Couch: A History of the Fishes of the British Islands (1862–65) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:A_history_of_the_fishes_of_the_British_Islands_(10573983305).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "nipigget": {
   "file": "nipigget.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 53 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_53)_(7064419569).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "pighvar": {
   "file": "pighvar.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 49 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_49)_(6918339104).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "pigsmerling": {
   "file": "pigsmerling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 31 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_31)_(7064407839).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "regnbueorred": {
   "file": "regnbueorred.webp",
-  "credit": "Sherman F. Denton (1896) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Denton_Rainbow_Trout_1896.png"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "rimte": {
   "file": "rimte.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 36 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_36)_(7064410381).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "rodspaette": {
   "file": "rodspaette.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 42 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_42)_(6918335150).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "rudskalle": {
   "file": "rudskalle.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 1 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_1)_(7064391053).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "sandart": {
   "file": "sandart.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 51 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_51)_(7064418463).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "sandkutling": {
   "file": "sandkutling.webp",
-  "credit": "Edward Donovan: The Natural History of British Fishes (1802–08) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:The_Natural_History_of_British_Fishes_Donovan._Spotted_Goby.jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "savgylte": {
   "file": "savgylte.webp",
-  "credit": "Jonathan Couch: A History of the Fishes of the British Islands (1862–65) · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:A_history_of_the_fishes_of_the_British_Islands_(10574013075).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "sej": {
   "file": "sej.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 66 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_66)_(7064427575).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "sild": {
   "file": "sild.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 29 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_29)_(7064406615).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "skalle": {
   "file": "skalle.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 2 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_2)_(6918313406).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "skrubbe": {
   "file": "skrubbe.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 44 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_44)_(6918336152).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "slethvar": {
   "file": "slethvar.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 43 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_43)_(6918335572).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "smelt": {
   "file": "smelt.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 28 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_28)_(6918328086).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "smerling": {
   "file": "smerling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 31 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_31)_(7064407839).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "snaebel": {
   "file": "snaebel.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 25 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_25)_(6918325864).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "solvkarusse": {
   "file": "solvkarusse.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 12 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_12)_(7064397515).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "soorred": {
   "file": "soorred.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 21 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_21)_(7064401853).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "stalling": {
   "file": "stalling.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 24 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_24)_(6918324958).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "stavsild": {
   "file": "stavsild.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 30 – afbildet: majsild, nær slægtning · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_30)_(7064407211).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "stenbider": {
   "file": "stenbider.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 90 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_90)_(7064441191).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "stromskalle": {
   "file": "stromskalle.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 5 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_5)_(6918314842).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "suder": {
   "file": "suder.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 14 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_14)_(6918320598).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "tangnaal": {
   "file": "tangnaal.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 91 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_91)_(6918363762).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "tangsprael": {
   "file": "tangsprael.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 71 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_71)_(6918352254).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "tobis": {
   "file": "tobis.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 75 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_75)_(6918354674).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "torsk": {
   "file": "torsk.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 63 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_63)_(6918347560).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "trepigget": {
   "file": "trepigget.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 53 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_53)_(7064419569).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "tunge": {
   "file": "tunge.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 45 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_45)_(7064414753).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  },
  "ulk": {
   "file": "ulk.webp",
-  "credit": "Marcus Elieser Bloch: Ichthyologie (1785–97), tavle 40 · Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Ichthyologie;_ou,_Histoire_naturelle_des_poissons_(Plate_40)_(7064412409).jpg"
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
+ },
+ "havkarusse": {
+  "file": "havkarusse.webp",
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
+ },
+ "regnloje": {
+  "file": "regnloje.webp",
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
+ },
+ "sortmundet": {
+  "file": "sortmundet.webp",
+  "credit": "Illustration genereret med Nano Banana til FiskeDEX",
+  "source": ""
  }
 };
