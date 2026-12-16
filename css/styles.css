@@ -31,6 +31,10 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
+/* Siden må aldrig blive bredere end skærmen – heller ikke når sidemenuen skubber den til side
+   (ellers kan man i mobil-Chrome "slide" hele siden sidelæns). clip bevarer sticky topbar. */
+.app { overflow-x: hidden; }
+@supports (overflow: clip) { .app { overflow-x: clip; } }
 body {
   font-family: var(--sans); color: var(--text); line-height: 1.45;
   background: #e7f0ed; min-height: 100vh; -webkit-font-smoothing: antialiased;
@@ -81,12 +85,13 @@ a { color: var(--brand-2); }
 }
 .scrim { display: none; }
 @media (max-width: 999px) {
-  body.drawer-open { overflow: hidden; }
+  body.drawer-open { overflow: hidden; touch-action: none; }
   body.drawer-open .page {
     transform: translateX(min(66vw, 280px)) scale(.86); border-radius: 30px; overflow: hidden;
     height: 100vh; box-shadow: var(--shadow-lg);
   }
-  body.drawer-open .scrim { display: block; position: absolute; inset: 0; z-index: 50; cursor: pointer; }
+  /* Lag oven på den skubbede side (men ikke over menuen): et tryk eller swipe her lukker menuen */
+  body.drawer-open .scrim { display: block; position: fixed; top: 0; bottom: 0; right: 0; left: min(66vw, 280px); z-index: 5; cursor: pointer; }
 }
 @media (min-width: 1000px) {
   .app { display: grid; grid-template-columns: 272px 1fr; }

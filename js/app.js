@@ -660,11 +660,28 @@ function bindEvents() {
   });
 
   // Sidemenu
-  const openDrawer = () => document.body.classList.add("drawer-open");
-  const closeDrawer = () => document.body.classList.remove("drawer-open");
+  // Bevar scroll-positionen: mens menuen er åben, scroller siden internt i stedet for vinduet
+  let drawerScrollY = 0;
+  const openDrawer = () => {
+    if (document.body.classList.contains("drawer-open")) return;
+    drawerScrollY = window.scrollY;
+    document.body.classList.add("drawer-open");
+    if (matchMedia("(max-width: 999px)").matches) $(".page").scrollTop = drawerScrollY;
+  };
+  const closeDrawer = () => {
+    if (!document.body.classList.contains("drawer-open")) return;
+    document.body.classList.remove("drawer-open");
+    window.scrollTo(0, drawerScrollY); // samme sted som før, og siden står lige igen
+  };
   $("#menuBtn").addEventListener("click", openDrawer);
   $("#avatarBtn").addEventListener("click", openDrawer);
   $("#scrim").addEventListener("click", closeDrawer);
+  // Swipe på den skubbede side lukker også menuen
+  let swipeX = null;
+  $("#scrim").addEventListener("touchstart", (e) => { swipeX = e.touches[0].clientX; }, { passive: true });
+  $("#scrim").addEventListener("touchmove", (e) => {
+    if (swipeX !== null && Math.abs(e.touches[0].clientX - swipeX) > 30) { swipeX = null; closeDrawer(); }
+  }, { passive: true });
   $$("#drawer .tab").forEach((t) => t.addEventListener("click", closeDrawer));
   $("#navNewCatch").addEventListener("click", () => openCatchForm());
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
