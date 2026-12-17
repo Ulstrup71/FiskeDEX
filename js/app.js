@@ -92,6 +92,7 @@ function renderProgress() {
   $("#caughtCount").textContent = caught;
   $("#totalCount").textContent = SPECIES.length;
   $("#progressFill").style.width = `${(caught / SPECIES.length) * 100}%`;
+  $("#progressWrap").setAttribute("aria-valuenow", String(caught));
 
   // Profil i sidemenuen: seneste fisker + antal fangster
   const latest = [...state.catches].sort(sortCatches)[0];
@@ -102,9 +103,6 @@ function renderProgress() {
     : "Danske fjorde, søer og åer";
   const initial = angler ? esc(angler.trim()[0].toUpperCase()) : ICONS.user;
   $("#avatar").innerHTML = initial;
-  $("#avatarBtn").innerHTML = initial;
-  $("#heroLatest").innerHTML = latest && speciesById[latest.speciesId]
-    ? `Seneste: ${esc(speciesById[latest.speciesId].name)} · ${fmtDate(latest.date)}` : "";
 }
 
 // ---------- Render: species grid ----------
@@ -122,25 +120,25 @@ function renderGrid() {
   });
 
   const grid = $("#speciesGrid");
-  if (!list.length) {
-    grid.innerHTML = `<p class="empty">Ingen arter matcher filteret.</p>`;
-    return;
-  }
-  $("#listCount").textContent = `${list.length} art${list.length === 1 ? "" : "er"}`;
+  $("#listCount").textContent = `Viser ${list.length} art${list.length === 1 ? "" : "er"}`;
+  $("#emptyState").hidden = list.length > 0;
   grid.innerHTML = list.map((s) => {
     const sp = speciesById[s.id];
     const cs = catchesFor(s.id);
     const caught = isCaught(s.id);
-    return `<article class="fish-card ${caught ? "caught" : ""}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}">
-      <div class="thumb">${fishArt(s)}${closedBadge(s.id)}</div>
+    return `<article class="fish-card ${caught ? "caught" : ""}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.latin)}">
+      <div class="thumb">
+        ${fishArt(s)}${closedBadge(s.id)}
+        <button class="quick-check" data-quick="${s.id}" aria-pressed="${caught}" aria-label="${caught ? `${esc(s.name)} er fanget` : `Markér ${esc(s.name)} som fanget`}">${ICONS.check}</button>
+      </div>
       <div class="info">
         <div class="info-top">
-          <div class="name">${esc(s.name)}</div>
-          <button class="quick-check" data-quick="${s.id}" title="${caught ? "Fanget" : "Markér som fanget"}" aria-pressed="${caught}">${ICONS.check}</button>
+          <span class="num">#${String(sp.num).padStart(2, "0")}</span>
+          ${cs.length ? `<span class="ncatch">${cs.length} fangst${cs.length === 1 ? "" : "er"}</span>` : ""}
         </div>
-        <div class="latin">${esc(s.latin)}</div>
-        <div class="num">#${String(sp.num).padStart(2, "0")} · ${esc(s.group)}${cs.length ? ` · <b>${cs.length} fangst${cs.length === 1 ? "" : "er"}</b>` : ""}</div>
-        <div class="habs">${ICONS.pin}<span>${s.habitats.map((h) => HABITATS[h].label).join(" · ")}</span></div>
+        <h3 class="name">${esc(s.name)}</h3>
+        <p class="latin">${esc(s.latin)}</p>
+        <p class="habs">${s.habitats.map((h) => HABITATS[h].label).join(" · ")}</p>
       </div>
     </article>`;
   }).join("");
@@ -195,7 +193,7 @@ function rulesHTML(s) {
   return `
     <section class="rules">
       <div class="rules-head">
-        <h3>Regler</h3>
+        <h3>${ICONS.gavel}Regler &amp; mindstemål</h3>
         ${now.length ? (() => { const l = closedLabel(s, now); return `<span class="closed-badge inline ${l.soft ? "soft" : ""}">${l.text}</span>`; })() : `<span class="open-badge">${ICONS.check}Ikke fredet i dag</span>`}
       </div>
       ${r?.totalFredet ? `<p class="rule-alert">${esc(r.totalFredet)}</p>` : ""}
@@ -229,33 +227,33 @@ function renderSpeciesDetail() {
   const [author, work] = il ? (il.credit.includes(": ") ? il.credit.replace(" · Public domain", "").split(/:\s(.+)/) : ["Illustration", il.credit]) : [];
   $("#speciesDetail").innerHTML = `
     <div class="detail-media">
-      <div class="detail-bar">
-        <button class="icon-btn float" data-close aria-label="Tilbage">${ICONS.back}</button>
-        ${il?.source ? `<a class="icon-btn float" href="${esc(il.source)}" target="_blank" rel="noopener" aria-label="Se kilden til tegningen">${ICONS.share}</a>` : ""}
-      </div>
       <div class="detail-art">${fishArt(s, "big")}</div>
-      ${allPhotos.length ? `<div class="detail-photos">${allPhotos.map((p) => photoURL(p) ? `<img src="${photoURL(p)}" data-photo="${p}" alt="Eget billede">` : "").join("")}</div>` : `<div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>`}
+      <button class="icon-btn round detail-close" data-close aria-label="Luk artsside">${ICONS.close}</button>
+      ${closedBadge(s.id)}
     </div>
-    <div class="detail-card">
-      <div class="dc-row"><h2>${esc(s.name)}</h2><span class="num-tag">#${String(s.num).padStart(2, "0")}</span></div>
-      <div class="dc-row muted"><span class="latin">${esc(s.latin)}</span><span>${esc(s.group)}</span></div>
-      <div class="dc-row small"><span class="habs">${ICONS.pin}${s.habitats.map((h) => HABITATS[h].label).join(" · ")}</span>
-        <span class="${caught ? "status ok" : "status"}">${caught ? `${ICONS.check} Fanget` : "Ikke fanget endnu"}</span></div>
-    </div>
+    ${allPhotos.length ? `<div class="detail-photos">${allPhotos.map((p) => photoURL(p) ? `<img src="${photoURL(p)}" data-photo="${p}" alt="Eget billede">` : "").join("")}</div>` : ""}
     <div class="detail-body">
-      ${il ? `<div class="owner"><div class="avatar small">${ICONS.book}</div><div><b>${esc(author)}</b><small>${esc(work || "")}</small></div><small class="muted">Tegning</small></div>` : ""}
+      <div class="dt-head">
+        <div class="dt-title">
+          <span class="num-mono">#${String(s.num).padStart(2, "0")} · ${esc(s.group)}</span>
+          <h2>${esc(s.name)}</h2>
+          <p class="latin">${esc(s.latin)}</p>
+          <p class="habs">${ICONS.pin}${s.habitats.map((h) => HABITATS[h].label).join(" · ")}</p>
+        </div>
+        <label class="caught-btn ${caught ? "on" : ""}" title="${fromCatches ? "Fanget (registreret via fangster)" : caught ? "Fjern markering" : "Markér som fanget"}">
+          <input type="checkbox" id="caughtToggle" ${caught ? "checked" : ""} ${fromCatches ? "disabled" : ""} aria-label="Vi har fanget denne art">
+          ${ICONS.check}<span>${caught ? "Fanget" : "Markér fanget"}</span>
+        </label>
+      </div>
       <p class="desc">${esc(s.desc)}</p>
       ${rulesHTML(s)}
+      <h3 class="sub-head">Dine fangster <span class="muted">${cs.length || ""}</span></h3>
       ${fromCatches ? `<p class="muted small">${cs.length} fangst${cs.length > 1 ? "er" : ""} registreret${biggest?.length ? ` · største: ${esc(biggest.length)} cm` : ""}.</p>` : ""}
-      <h3 class="sub-head">Fangster <span class="muted">${cs.length || ""}</span></h3>
       <div class="catch-list">${cs.length ? cs.map(catchItemHTML).join("") : `<p class="empty small">Ingen fangster endnu – tryk på <b>Registrér fangst</b>.</p>`}</div>
+      ${il ? `<p class="credit">${ICONS.book}<span>${esc(author)}${work ? ` – ${esc(work)}` : ""}${il.source ? ` · <a href="${esc(il.source)}" target="_blank" rel="noopener">kilde</a>` : ""}</span></p>` : ""}
     </div>
     <div class="detail-actions">
-      <label class="heart ${caught ? "on" : ""}" title="${fromCatches ? "Fanget (registreret via fangster)" : "Markér som fanget"}">
-        <input type="checkbox" id="caughtToggle" ${caught ? "checked" : ""} ${fromCatches ? "disabled" : ""} aria-label="Vi har fanget denne art">
-        ${ICONS.check}
-      </label>
-      <button class="btn primary wide" id="addCatchForSpecies">Registrér fangst</button>
+      <button class="btn primary wide" id="addCatchForSpecies">${ICONS.addCircle}Registrér fangst</button>
     </div>
   `;
 }
@@ -631,34 +629,45 @@ function bindEvents() {
   $$(".tab[data-view]").forEach((t) => t.addEventListener("click", () => switchView(t.dataset.view)));
 
   // Filters
-  $("#search").addEventListener("input", (e) => { state.filters.q = e.target.value; renderGrid(); });
+  $("#search").addEventListener("input", (e) => {
+    state.filters.q = e.target.value;
+    $("#clearSearch").hidden = !e.target.value;
+    renderGrid();
+  });
+  $("#clearSearch").addEventListener("click", (e) => {
+    e.preventDefault();
+    $("#search").value = ""; state.filters.q = ""; $("#clearSearch").hidden = true;
+    renderGrid(); $("#search").focus();
+  });
+  $("#resetFilters").addEventListener("click", () => {
+    state.filters = { q: "", habitat: "", status: "", group: "" };
+    $("#search").value = ""; $("#clearSearch").hidden = true;
+    for (const id of ["#habitatFilter", "#statusFilter", "#groupFilter"]) {
+      $$("button", $(id)).forEach((x, i) => { x.classList.toggle("active", i === 0); x.setAttribute("aria-pressed", String(i === 0)); });
+    }
+    renderGrid();
+  });
   for (const [id, key] of [["#habitatFilter", "habitat"], ["#statusFilter", "status"]]) {
     $(id).addEventListener("click", (e) => {
       const b = e.target.closest(".chip");
       if (!b) return;
-      $$(".chip", $(id)).forEach((x) => x.classList.toggle("active", x === b));
+      $$(".chip", $(id)).forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", String(x === b)); });
       state.filters[key] = b.dataset.value;
       renderGrid();
     });
   }
   const SHORT = { "Ål og lampretter": "Ål", "Laksefisk": "Laks", "Sildefisk": "Sild", "Torskefisk": "Torsk", "Kystfisk": "Kyst" };
   const groups = ["", ...new Set(SPECIES.map((s) => s.group))];
+  const groupCount = (g) => (g ? SPECIES.filter((x) => x.group === g).length : SPECIES.length);
   $("#groupFilter").innerHTML = groups.map((g) =>
-    `<button class="cat ${g ? "" : "active"}" data-value="${esc(g)}" title="${esc(g || "Alle arter")}"><span class="tile">${GROUP_ICONS[g] || ICONS.fish}</span><span class="lbl">${esc(SHORT[g] || g || "Alle")}</span></button>`).join("");
+    `<button class="cat ${g ? "" : "active"}" data-value="${esc(g)}" aria-pressed="${!g}" title="${esc(g || "Alle arter")}"><span class="tile">${GROUP_ICONS[g] || ICONS.fish}</span><span class="lbl">${esc(SHORT[g] || g || "Alle")}</span><span class="cnt">${groupCount(g)}</span></button>`).join("");
   $("#groupFilter").addEventListener("click", (e) => {
     const b = e.target.closest(".cat");
     if (!b) return;
-    $$(".cat", $("#groupFilter")).forEach((x) => x.classList.toggle("active", x === b));
+    $$(".cat", $("#groupFilter")).forEach((x) => { x.classList.toggle("active", x === b); x.setAttribute("aria-pressed", String(x === b)); });
     state.filters.group = b.dataset.value;
     renderGrid();
   });
-  $("#filterBtn").addEventListener("click", () => {
-    const panel = $("#filterPanel");
-    panel.hidden = !panel.hidden;
-    $("#filterBtn").classList.toggle("active", !panel.hidden);
-    $("#filterBtn").setAttribute("aria-expanded", String(!panel.hidden));
-  });
-
   // Sidemenu
   // Bevar scroll-positionen: mens menuen er åben, scroller siden internt i stedet for vinduet
   let drawerScrollY = 0;
@@ -674,7 +683,8 @@ function bindEvents() {
     window.scrollTo(0, drawerScrollY); // samme sted som før, og siden står lige igen
   };
   $("#menuBtn").addEventListener("click", openDrawer);
-  $("#avatarBtn").addEventListener("click", openDrawer);
+  $("#brandLink").addEventListener("click", (e) => { e.preventDefault(); closeDrawer(); switchView("species"); });
+  $("#bnNewCatch").addEventListener("click", () => openCatchForm());
   $("#scrim").addEventListener("click", closeDrawer);
   // Swipe på den skubbede side lukker også menuen
   let swipeX = null;
@@ -839,6 +849,7 @@ function bindEvents() {
 }
 
 function switchView(view) {
+  document.body.dataset.view = view;
   $$(".tab").forEach((x) => x.classList.toggle("active", x.dataset.view === view));
   $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
   window.scrollTo({ top: 0 });
@@ -920,6 +931,7 @@ function openLightbox(photoId) {
 // ---------- Init ----------
 async function init() {
   hydrateIcons();
+  document.body.dataset.view = "species";
   buildStaticFormParts();
   bindEvents();
   renderCredits();

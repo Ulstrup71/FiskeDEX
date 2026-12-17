@@ -48,6 +48,12 @@ Appen er en hjælp, ikke juridisk rådgivning: tjek altid de gældende og lokale
 Kortet bruger [Leaflet](https://leafletjs.com) (lagt i `vendor/leaflet`, BSD-2-licens) og kortfliser fra
 [OpenStreetMap](https://www.openstreetmap.org/copyright). Kortfliserne kræver internet. Resten af appen virker offline.
 
+## Design
+Designet bygger på et forslag fra Google Stitch (`docs/stitch-brief.md`): petroleumsgrøn (#2F6B5F),
+lyse flader, papirfarve (#EFE3C8) bag illustrationerne og skrifterne Crimson Pro (overskrifter),
+PT Sans (tekst) og Source Code Pro (numre). Skrifterne ligger i `vendor/fonts/` under SIL Open Font
+License, så appen også virker offline.
+
 ## Data
 Alt gemmes lokalt i browseren på enheden (IndexedDB). Der er ingen server. Brug *Mere → Eksportér backup* jævnligt.
 

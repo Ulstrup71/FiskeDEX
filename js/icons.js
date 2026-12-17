@@ -24,6 +24,9 @@ export const ICONS = {
   river: svg('<path d="M7 3c4 3-4 6 0 9s-4 6 0 9M15 3c4 3-4 6 0 9s-4 6 0 9"/>'),
   download: svg('<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>'),
   user: svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'),
+  journal: svg('<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/>'),
+  gavel: svg('<path d="m14 5 5 5M11.5 7.5l5 5M9 10l5 5M13 4l7 7-3 3-7-7z"/><path d="m10 11-6 6a1.4 1.4 0 0 0 2 2l6-6M4 21h9"/>'),
+  addCircle: svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
   locate: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
 };
 

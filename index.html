@@ -13,6 +13,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="FiskeDEX">
   <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="vendor/fonts/fonts.css">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -40,41 +41,62 @@
   <div class="scrim" id="scrim" aria-hidden="true"></div>
   <div class="page">
   <header class="topbar">
-    <button class="icon-btn ghost" id="menuBtn" aria-label="Åbn menu"><i data-icon="menu"></i></button>
-    <div class="loc" aria-live="polite">
-      <small>Fanget</small>
-      <b><i data-icon="pin"></i><span id="caughtCount">0</span>&nbsp;/&nbsp;<span id="totalCount">0</span> arter</b>
-      <div class="progress-bar"><span id="progressFill"></span></div>
+    <div class="tb-row">
+      <a class="brand" href="#" id="brandLink" aria-label="FiskeDEX – til artsoversigten">
+        <span class="logo"><i data-icon="fish"></i></span>
+        <span class="brand-text">
+          <span class="brand-name">FiskeDEX</span>
+          <span class="brand-sub">Danmarks 73 fiskearter</span>
+        </span>
+      </a>
+      <button class="icon-btn square" id="menuBtn" aria-label="Åbn menu, backup og statistik"><i data-icon="menu"></i></button>
     </div>
-    <button class="avatar small" id="avatarBtn" aria-label="Menu"><i data-icon="user"></i></button>
+    <div class="album" aria-live="polite">
+      <div class="album-row">
+        <span class="album-label">Dit samlealbum</span>
+        <span class="album-count"><span id="caughtCount">0</span> / <span id="totalCount">0</span> arter fanget</span>
+      </div>
+      <div class="progress-bar" role="progressbar" aria-label="Arter fanget" aria-valuemin="0" aria-valuemax="73" id="progressWrap"><span id="progressFill"></span></div>
+    </div>
   </header>
 
   <main>
     <!-- ARTER -->
     <section id="view-species" class="view active">
-      <div class="searchrow">
+      <section class="search-sec" aria-label="Søgning">
         <label class="searchbar">
           <i data-icon="search"></i>
-          <input id="search" type="search" placeholder="Søg efter art…" autocomplete="off" aria-label="Søg efter art eller latinsk navn">
+          <input id="search" type="search" placeholder="Søg på dansk eller latinsk navn…" autocomplete="off" aria-label="Søg efter fiskearter">
+          <button type="button" class="clear-btn" id="clearSearch" aria-label="Ryd søgning" hidden><i data-icon="close"></i></button>
         </label>
-        <button class="filter-btn" id="filterBtn" aria-label="Filtre" aria-expanded="false"><i data-icon="filter"></i></button>
-      </div>
-      <div class="filter-panel" id="filterPanel" hidden>
-        <div class="chips" id="habitatFilter" role="group" aria-label="Vandtype">
-          <button class="chip active" data-value="">Alle vande</button>
-          <button class="chip" data-value="fjord">Fjord</button>
-          <button class="chip" data-value="so">Sø</button>
-          <button class="chip" data-value="aa">Å</button>
+      </section>
+      <section class="filters" aria-label="Filtre">
+        <div class="chips water-chips" id="habitatFilter" role="group" aria-label="Vandtype">
+          <button class="chip active" data-value="" aria-pressed="true">Alle vande</button>
+          <button class="chip" data-value="fjord" aria-pressed="false"><i data-icon="water"></i>Fjord</button>
+          <button class="chip" data-value="so" aria-pressed="false"><i data-icon="lake"></i>Sø</button>
+          <button class="chip" data-value="aa" aria-pressed="false"><i data-icon="river"></i>Å</button>
         </div>
-        <div class="chips" id="statusFilter" role="group" aria-label="Status">
-          <button class="chip active" data-value="">Alle</button>
-          <button class="chip" data-value="caught">Fanget</button>
-          <button class="chip" data-value="missing">Mangler</button>
+        <div class="chips status-chips" id="statusFilter" role="group" aria-label="Status">
+          <button class="chip active" data-value="" aria-pressed="true">Alle</button>
+          <button class="chip" data-value="caught" aria-pressed="false">Fanget</button>
+          <button class="chip" data-value="missing" aria-pressed="false">Mangler</button>
         </div>
-      </div>
-      <div class="cats" id="groupFilter" role="group" aria-label="Gruppe"></div>
-      <p class="list-head"><b id="listCount"></b><span id="heroLatest"></span></p>
+      </section>
+      <section class="groups" aria-label="Fiskegrupper">
+        <div class="sec-head">
+          <h2>Grupper</h2>
+          <span id="listCount" class="count"></span>
+        </div>
+        <div class="cats" id="groupFilter" role="group" aria-label="Gruppe"></div>
+      </section>
       <div id="speciesGrid" class="grid"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <span class="es-icon"><i data-icon="search"></i></span>
+        <h3>Ingen arter fundet</h3>
+        <p>Prøv at nulstille dine filtre eller søg på et andet artsnavn.</p>
+        <button type="button" class="btn primary" id="resetFilters">Ryd filtre</button>
+      </div>
     </section>
 
     <!-- FANGSTER -->
@@ -143,6 +165,13 @@
       </div>
     </section>
   </main>
+  <nav class="bottomnav" aria-label="Hovednavigation">
+    <button class="tab active" data-view="species"><i data-icon="book"></i><span>Arter</span></button>
+    <button class="tab" data-view="catches"><i data-icon="journal"></i><span>Dagbog</span></button>
+    <button class="bn-add" id="bnNewCatch" aria-label="Registrér ny fangst"><span><i data-icon="plus"></i></span></button>
+    <button class="tab" data-view="map"><i data-icon="map"></i><span>Kort</span></button>
+    <button class="tab" data-view="spots"><i data-icon="pin"></i><span>Pladser</span></button>
+  </nav>
   </div>
   </div>
 
