@@ -27,6 +27,7 @@ export const ICONS = {
   journal: svg('<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M4 7h4M4 12h4M4 17h4M11 8h5M11 12h5"/>'),
   gavel: svg('<path d="m14 5 5 5M11.5 7.5l5 5M9 10l5 5M13 4l7 7-3 3-7-7z"/><path d="m10 11-6 6a1.4 1.4 0 0 0 2 2l6-6M4 21h9"/>'),
   addCircle: svg('<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>'),
+  trash: svg('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/>'),
   locate: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>'),
 };
 

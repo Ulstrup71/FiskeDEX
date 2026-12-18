@@ -736,3 +736,20 @@ dialog::backdrop { background: rgba(31, 45, 42, .4); backdrop-filter: none; -web
 }
 .fish-card.mastered:focus-visible { box-shadow: 0 0 0 2px var(--mastered), 0 0 0 4px rgba(224, 122, 47, .25); }
 .fish-card.mastered .ncatch { color: #B85A17; }
+
+/* Slet fangst: skraldespand på hvert fangstkort + "Fortryd" i beskeden */
+.catch-item .info-top { align-items: center; }
+.del-catch {
+  margin-left: auto; flex: none; width: 36px; height: 36px; border-radius: 10px;
+  border: 1px solid transparent; background: none; color: var(--muted); cursor: pointer;
+  display: grid; place-items: center; transition: background .12s ease-out, color .12s ease-out;
+}
+.del-catch .ic { width: 19px; height: 19px; }
+.del-catch:hover, .del-catch:focus-visible { background: var(--error-soft, #FBEAE6); color: var(--danger); }
+.catch-item .size + .del-catch { margin-left: 4px; }
+.catch-item .info-top h4 { flex: 1; min-width: 0; }
+#deleteCatchBtn .ic { width: 18px; height: 18px; }
+.toast.has-action.show { pointer-events: auto; }
+.toast.has-action { display: flex; align-items: center; gap: 14px; padding: 8px 8px 8px 18px; }
+.toast-action { border: 0; background: rgba(255,255,255,.14); color: #fff; font: inherit; font-weight: 700; padding: 8px 14px; border-radius: 999px; cursor: pointer; }
+.toast-action:hover { background: rgba(255,255,255,.24); }

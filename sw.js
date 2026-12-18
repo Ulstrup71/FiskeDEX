@@ -1,5 +1,5 @@
 // Gør appen tilgængelig offline (f.eks. ude ved vandet uden dækning).
-const CACHE = "fiskedex-v15";
+const CACHE = "fiskedex-v16";
 const ASSETS = [
   "./", "index.html", "css/styles.css", "js/app.js", "js/db.js", "js/species.js", "js/illustrations.js", "js/map.js", "js/icons.js", "js/regler.js", "vendor/fonts/fonts.css",
   "vendor/leaflet/leaflet.js", "vendor/leaflet/leaflet.css",

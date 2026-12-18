@@ -24,12 +24,21 @@ const fmtDate = (d) => d ? new Date(d + "T00:00").toLocaleDateString("da-DK", { 
 const today = () => new Date().toISOString().slice(0, 10);
 const nowTime = () => new Date().toTimeString().slice(0, 5);
 
-function toast(msg) {
+function toast(msg, action = null, ms = 2400) {
   const t = $("#toast");
   t.textContent = msg;
+  t.classList.toggle("has-action", !!action);
+  if (action) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "toast-action";
+    b.textContent = action.label;
+    b.addEventListener("click", () => { t.classList.remove("show"); clearTimeout(toast._t); action.onClick(); }, { once: true });
+    t.append(b);
+  }
   t.classList.add("show");
   clearTimeout(toast._t);
-  toast._t = setTimeout(() => t.classList.remove("show"), 2400);
+  toast._t = setTimeout(() => t.classList.remove("show"), action ? Math.max(ms, 7000) : ms);
 }
 
 function fishSVG(color = "#1d6b72") {
@@ -254,7 +263,7 @@ function renderSpeciesDetail() {
       <h3 class="sub-head">Dine fangster <span class="muted">${cs.length || ""}</span></h3>
       ${fromCatches ? `<p class="muted small">${cs.length} fangst${cs.length > 1 ? "er" : ""} registreret${biggest?.length ? ` · største: ${esc(biggest.length)} cm` : ""}.</p>` : ""}
       <div class="catch-list">${cs.length ? cs.map(catchItemHTML).join("") : `<p class="empty small">Ingen fangster endnu – tryk på <b>Registrér fangst</b>.</p>`}</div>
-      ${il ? `<p class="credit">${ICONS.book}<span>${esc(author)}${work ? ` – ${esc(work)}` : ""}${il.source ? ` · <a href="${esc(il.source)}" target="_blank" rel="noopener">kilde</a>` : ""}</span></p>` : ""}
+      ${il ? `<p class="credit">${ICONS.book}<span>${author === "Illustration" ? esc(work || "") : `${esc(author)}${work ? ` – ${esc(work)}` : ""}`}${il.source ? ` · <a href="${esc(il.source)}" target="_blank" rel="noopener">kilde</a>` : ""}</span></p>` : ""}
     </div>
     <div class="detail-actions">
       <button class="btn primary wide" id="addCatchForSpecies">${ICONS.addCircle}Registrér fangst</button>
@@ -275,7 +284,7 @@ function catchItemHTML(c) {
   return `<div class="catch-item" data-catch="${c.id}">
     <div class="cthumb ${first ? "" : "art"}">${first ? `<img src="${first}" alt="">` : (s ? fishArt(s) : fishSVG())}</div>
     <div>
-      <div class="info-top"><h4>${esc(s?.name ?? "Ukendt art")}</h4>${size ? `<span class="size">${esc(size)}</span>` : ""}</div>
+      <div class="info-top"><h4>${esc(s?.name ?? "Ukendt art")}</h4>${size ? `<span class="size">${esc(size)}</span>` : ""}<button type="button" class="del-catch" data-del-catch="${c.id}" aria-label="Slet fangsten af ${esc(s?.name ?? "fisk")}" title="Slet fangst">${ICONS.trash}</button></div>
       <div class="meta">${ICONS.calendar}${fmtDate(c.date)}${c.time ? " kl. " + esc(c.time) : ""}${c.angler ? " · " + esc(c.angler) : ""}${c.released ? ` · genudsat` : ""}</div>
       ${where || c.gps ? `<div class="meta">${ICONS.pin}${esc(where)}${c.gps ? `${where ? " · " : ""}<a href="#" data-show-map="${c.gps.lat},${c.gps.lng}">vis på kort</a>` : ""}</div>` : ""}
       ${bait ? `<div class="meta">${ICONS.hook}${esc(bait)}${c.methods?.length ? " (" + esc(c.methods.join(", ")) + ")" : ""}</div>` : (c.methods?.length ? `<div class="meta">${ICONS.hook}${esc(c.methods.join(", "))}</div>` : "")}
@@ -554,18 +563,35 @@ async function saveCatch(e) {
   editing = null;
 }
 
+// Sletter en fangst (og dens billeder) med det samme og tilbyder "Fortryd".
+// Bruger ikke browserens confirm(), som Chrome kan være sat til at blokere.
+async function removeCatch(id) {
+  const c = state.catches.find((x) => x.id === id);
+  if (!c) return;
+  const photos = (await Promise.all((c.photoIds || []).map((pid) => db.get("photos", pid)))).filter(Boolean);
+  for (const p of photos) await db.del("photos", p.id);
+  await db.del("catches", c.id);
+  state.catches = state.catches.filter((x) => x.id !== c.id);
+  renderAll();
+  const name = speciesById[c.speciesId]?.name || "Fangst";
+  toast(`${name} slettet`, {
+    label: "Fortryd",
+    onClick: async () => {
+      for (const p of photos) await db.put("photos", p);
+      await db.put("catches", c);
+      state.catches.push(c);
+      renderAll();
+      toast("Fangsten er gendannet");
+    },
+  });
+}
+
 async function deleteCatch() {
-  if (!editing || !confirm("Slet denne fangst og dens billeder?")) return;
-  for (const pid of editing.photoIds || []) {
-    await db.del("photos", pid);
-    urlCache.delete(pid);
-  }
-  await db.del("catches", editing.id);
-  state.catches = state.catches.filter((c) => c.id !== editing.id);
+  if (!editing) return;
+  const id = editing.id;
   editing = null;
   $("#catchDialog").close();
-  renderAll();
-  toast("Fangst slettet");
+  await removeCatch(id);
 }
 
 async function addPhotos(files) {
@@ -724,6 +750,8 @@ function bindEvents() {
     const ph = e.target.closest("[data-photo]");
     if (ph) return openLightbox(ph.dataset.photo);
     if (e.target.closest("#addCatchForSpecies")) return openCatchForm({ speciesId: currentSpecies });
+    const del = e.target.closest("[data-del-catch]");
+    if (del) return removeCatch(del.dataset.delCatch);
     const ci = e.target.closest("[data-catch]");
     if (ci) return openCatchForm({ catchId: ci.dataset.catch });
   });
@@ -733,6 +761,8 @@ function bindEvents() {
 
   // Catch list
   $("#catchList").addEventListener("click", (e) => {
+    const del = e.target.closest("[data-del-catch]");
+    if (del) return removeCatch(del.dataset.delCatch);
     const ph = e.target.closest("[data-photo]");
     if (ph) return openLightbox(ph.dataset.photo);
     const ci = e.target.closest("[data-catch]");
