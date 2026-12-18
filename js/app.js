@@ -106,6 +106,9 @@ function renderProgress() {
 }
 
 // ---------- Render: species grid ----------
+// Når en art er fanget mindst så mange gange, får dens kort en orange kant
+const MASTER_CATCHES = 3;
+
 function renderGrid() {
   const { q, habitat, status, group } = state.filters;
   const needle = q.trim().toLowerCase();
@@ -126,7 +129,8 @@ function renderGrid() {
     const sp = speciesById[s.id];
     const cs = catchesFor(s.id);
     const caught = isCaught(s.id);
-    return `<article class="fish-card ${caught ? "caught" : ""}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.latin)}">
+    const mastered = cs.length >= MASTER_CATCHES;
+    return `<article class="fish-card ${caught ? "caught" : ""} ${mastered ? "mastered" : ""}" data-id="${s.id}" tabindex="0" role="button" aria-label="${esc(s.name)}, ${esc(s.latin)}${mastered ? `, fanget ${cs.length} gange` : ""}"${mastered ? ` title="Fanget ${cs.length} gange"` : ""}>
       <div class="thumb">
         ${fishArt(s)}${closedBadge(s.id)}
         <button class="quick-check" data-quick="${s.id}" aria-pressed="${caught}" aria-label="${caught ? `${esc(s.name)} er fanget` : `Markér ${esc(s.name)} som fanget`}">${ICONS.check}</button>

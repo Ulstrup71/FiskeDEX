@@ -727,3 +727,12 @@ dialog::backdrop { background: rgba(31, 45, 42, .4); backdrop-filter: none; -web
 .rules-head h3 .ic { width: 18px; height: 18px; color: var(--primary); }
 .rule-col { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .closed-badge.inline { border-radius: 999px; }
+
+/* Arter fanget mindst 3 gange: orange kant om kortet */
+:root { --mastered: #E07A2F; }
+.fish-card.mastered, .fish-card.mastered:hover {
+  border-color: var(--mastered);
+  box-shadow: 0 0 0 1px var(--mastered), var(--shadow-sm);
+}
+.fish-card.mastered:focus-visible { box-shadow: 0 0 0 2px var(--mastered), 0 0 0 4px rgba(224, 122, 47, .25); }
+.fish-card.mastered .ncatch { color: #B85A17; }
