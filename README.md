@@ -44,6 +44,12 @@ BEK nr 1673 af 10/12/2025 og forbuddet mod rekreativt ålefiskeri 2026–2028. D
 20. november 2026. Reglerne ændres jævnligt, så filen skal opdateres, når der kommer nye regler.
 Appen er en hjælp, ikke juridisk rådgivning: tjek altid de gældende og lokale regler, før I fisker.
 
+## Størrelse og vægt
+Almindelig længde, maksimal længde og maksimal vægt for hver art ligger i `js/storrelse.js` og kommer
+fra [FishBase](https://www.fishbase.se) (hentet 28. december 2026). For 18 små arter uden publiceret
+maksimalvægt er vægten beregnet ved maksimal længde med FishBase' længde-vægt-forhold og vises som "ca.".
+Maksimummålene gælder hele artens udbredelse – danske fisk er som regel mindre.
+
 ## Kort
 Kortet bruger [Leaflet](https://leafletjs.com) (lagt i `vendor/leaflet`, BSD-2-licens) og kortfliser fra
 [OpenStreetMap](https://www.openstreetmap.org/copyright). Kortfliserne kræver internet. Resten af appen virker offline.

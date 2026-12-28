@@ -3,6 +3,7 @@ import { db, uid, compressImage, blobToDataURL, dataURLToBlob } from "./db.js";
 import { ILLUSTRATIONS } from "./illustrations.js";
 import { ICONS, GROUP_ICONS, hydrateIcons } from "./icons.js";
 import { RULES, RULES_CHECKED, RULES_SOURCE, closedNow, minSizeFor } from "./regler.js";
+import { SIZES, SIZE_SOURCE, SIZE_CHECKED } from "./storrelse.js";
 import { pickLocation, myPosition, showMainMap, setMainMarkers, focusMain, locateOnMain, osmLink, fmtPos } from "./map.js";
 
 // ---------- State ----------
@@ -152,6 +153,7 @@ function renderGrid() {
         <h3 class="name">${esc(s.name)}</h3>
         <p class="latin">${esc(s.latin)}</p>
         <p class="habs">${s.habitats.map((h) => HABITATS[h].label).join(" · ")}</p>
+        ${sizeLine(s.id)}
       </div>
     </article>`;
   }).join("");
@@ -189,6 +191,44 @@ function minHTML(m) {
 function fredHTML(list) {
   if (!list?.length) return `<span class="muted">Ingen fredningstid</span>`;
   return list.map((p) => `<div><b>${esc(p.text)}</b>${p.where ? ` <span class="muted">${esc(p.where)}</span>` : ""}</div>`).join("");
+}
+
+// ---------- Størrelse og vægt (FishBase) ----------
+const num = (v, d = 1) => v.toLocaleString("da-DK", { maximumFractionDigits: d });
+const fmtCm = (v) => `${num(v)} cm`;
+function fmtWeight(g) {
+  if (g < 10) return `${num(g, 1)} g`;
+  if (g < 1000) return `${num(Math.round(g), 0)} g`;
+  const kg = g / 1000;
+  return `${num(kg, kg < 100 ? 1 : 0)} kg`;
+}
+const LEN_TYPE = { TL: "totallængde", SL: "standardlængde – uden halefinne", FL: "gaffellængde – til halens kløft", NG: "måletype ikke angivet" };
+
+function sizeLine(id) {
+  const z = SIZES[id];
+  if (!z) return "";
+  const parts = [];
+  if (z.common) parts.push(`Typisk ${fmtCm(z.common)}`);
+  if (z.max) parts.push(`maks. ${fmtCm(z.max)}`);
+  if (z.weightG) parts.push(`${z.weightEst ? "ca. " : ""}${fmtWeight(z.weightG)}`);
+  return `<p class="size-line">${ICONS.ruler}<span>${parts.join(" · ")}</span></p>`;
+}
+
+function sizeHTML(id) {
+  const z = SIZES[id];
+  if (!z) return "";
+  const tile = (label, value, sub) => `<div class="size-tile"><span class="st-label">${label}</span><b>${value}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
+  return `
+    <section class="sizes">
+      <h3>${ICONS.ruler}Størrelse og vægt</h3>
+      <div class="size-tiles">
+        ${tile("Almindelig længde", z.common ? fmtCm(z.common) : "–", z.common ? LEN_TYPE[z.commonType] : "ikke oplyst")}
+        ${tile("Maks. længde", z.max ? fmtCm(z.max) : "–", z.max ? LEN_TYPE[z.maxType] : "ikke oplyst")}
+        ${tile("Maks. vægt", z.weightG ? `${z.weightEst ? "ca. " : ""}${fmtWeight(z.weightG)}` : "–", z.weightEst ? "beregnet ud fra maks. længde" : "største publicerede")}
+      </div>
+      ${z.note ? `<p class="size-note">${esc(z.note)}</p>` : ""}
+      <p class="size-src">Kilde: <a href="${esc(z.src)}" target="_blank" rel="noopener">${SIZE_SOURCE}</a>, hentet ${SIZE_CHECKED}. Maksimummål er de største kendte fisk i hele artens udbredelse – i Danmark er de som regel mindre.${z.weightEst ? " Vægten er beregnet med FishBase' længde-vægt-forhold, fordi der ikke er publiceret en maksimalvægt." : ""}</p>
+    </section>`;
 }
 
 function rulesHTML(s) {
@@ -259,6 +299,7 @@ function renderSpeciesDetail() {
         </label>
       </div>
       <p class="desc">${esc(s.desc)}</p>
+      ${sizeHTML(s.id)}
       ${rulesHTML(s)}
       <h3 class="sub-head">Dine fangster <span class="muted">${cs.length || ""}</span></h3>
       ${fromCatches ? `<p class="muted small">${cs.length} fangst${cs.length > 1 ? "er" : ""} registreret${biggest?.length ? ` · største: ${esc(biggest.length)} cm` : ""}.</p>` : ""}
